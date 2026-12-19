@@ -4,17 +4,13 @@ default:
   @just --choose
 
 build:
-  make html
+  node_modules/.bin/vitepress build docs
 
 # For testing changes locally
 serve:
-  cd build/html/ && python -m http.server
+  cd docs/.vitepress/dist && python -m http.server
 
 # Install the package containing sphinx-build, which is used in the Makefile
 # UNTESTED: Package names might not be correct
-install-deps-ubuntu:
-  sudo apt-get install python3-sphinx python3-sphinx-rtd-theme
-
-# Install depenendencies on Fedora - note the slightly different package names
-install-deps-fedora:
-  sudo dnf install python3-sphinx python3-sphinx_rtd_theme
+install-vitepress:
+  npm install vitepress
