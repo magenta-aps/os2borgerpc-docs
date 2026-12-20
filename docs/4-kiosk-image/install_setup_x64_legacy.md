@@ -1,10 +1,9 @@
 # Legacy installation guide - for 22.04 and older (x64)
 
-:::{note}
-This is the Installation guide for OS2borgerPC Kiosk 22.04 and older.
-We instead recommend installing our newer 24.04 images.
-The installation guide for the newer images can be found [here](install_setup_x64.md).
-:::
+!!! note
+    This is the Installation guide for OS2borgerPC Kiosk 22.04 and older.
+    We instead recommend installing our newer 24.04 images.
+    The installation guide for the newer images can be found [here](install_setup_x64.md).
 
 ## Install OS2borgerPC Kiosk image
 
@@ -37,18 +36,16 @@ Entering the passphrase will require a physical keyboard.
 As the installation will destroy all data on the disk in question, you will
 now be asked to "Confirm destructive action". To proceed, select "Continue".
 
-:::{warning}
-This step *will* destroy all data on the disk you install on.
-:::
+!!! warning
+    This step *will* destroy all data on the disk you install on.
 
 The system will now install - this will take some time.
 
 Remove the installation media and reboot.
 
-:::{note}
-If you chose to activate disk encryption, the computer
-will ask for the passphrase shortly after the reboot.
-:::
+!!! note
+    If you chose to activate disk encryption, the computer
+    will ask for the passphrase shortly after the reboot.
 
 The login screen may contain output related to the upstart process:
 
@@ -56,10 +53,9 @@ The login screen may contain output related to the upstart process:
 
 This is not a problem and you'll be able to login as the user `superuser` with password `superuser`.
 
-:::{danger}
-Please change this password *immediately* after deploying each
-server!! There's a script in OS2borgerPC Admin to do this.
-:::
+!!! danger
+    Please change this password *immediately* after deploying each
+    server!! There's a script in OS2borgerPC Admin to do this.
 
 ## Getting internet access
 
@@ -72,15 +68,13 @@ network connection, just enter the command:
 sudo wifi_setup
 ```
 
-:::{note}
-If you don't need to use a wireless connection or do any
-other special network setup like setting up a static IP address,
-there is no need to execute this command.
-:::
+!!! note
+    If you don't need to use a wireless connection or do any
+    other special network setup like setting up a static IP address,
+    there is no need to execute this command.
 
-:::{note}
-If what you want to connect to is a hidden SSID, see [Configuration and advanced topics](configuration.md).
-:::
+!!! note
+    If what you want to connect to is a hidden SSID, see [Configuration and advanced topics](configuration.md).
 
 With this in place, enter the following command:
 ```sh
@@ -105,13 +99,12 @@ this purpose.
 If you're already connected, e.g. through Ethernet, choose "Edit a
 Connection". You can now setup static IP, etc.
 
-:::{note}
-In some cases, the wireless cards will not work properly unless the
-computer is connected through Ethernet during installation. We
-recommend that you install with an Internet-enabled Ethernet connection,
-though in some cases it will also work without it - it depends on
-your specific wireless card.
-:::
+!!! note
+    In some cases, the wireless cards will not work properly unless the
+    computer is connected through Ethernet during installation. We
+    recommend that you install with an Internet-enabled Ethernet connection,
+    though in some cases it will also work without it - it depends on
+    your specific wireless card.
 
 ## Connect to OS2borgerPC-admin (our admin system)
 
@@ -122,9 +115,8 @@ sudo os2borgerpc_kiosk_setup
 
 This will install all dependencies for the OS2borgerPC client.
 
-:::{note}
-This may take some time.
-:::
+!!! note
+    This may take some time.
 
 Finally you'll be prompted for information to register the machine
 with our admin system:

@@ -2,10 +2,9 @@
 
 ## Post registration configuration
 
-:::{danger}
-Please change the `superuser` password *immediately* after deploying each
-Kiosk!! There's a script in OS2borgerPC Admin to do this.
-:::
+!!! danger
+    Please change the `superuser` password *immediately* after deploying each
+    Kiosk!! There's a script in OS2borgerPC Admin to do this.
 
 Once the computer is connected to the OS2borgerPC Admin Portal and activated, the next steps
 depend on what you want to use your Kiosk computer for.
@@ -91,9 +90,8 @@ Here you fill out the information about the Wi-Fi.
 
 You need to fill out "Profilnavn" ("Profile name"). This is the *connection name*.
 
-:::{note}
-Remember this profile/connection name for later in the guide.
-:::
+!!! note
+    Remember this profile/connection name for later in the guide.
 
 While technically the exact value of this is unimportant, we suggest making it the
 name of the hidden SSID.
@@ -118,10 +116,9 @@ Now type in the following command and afterwards press Enter:
 sudo nmcli con up "NAME-OF-CONNECTION-HERE"
 ```
 
-:::{note}
-If the name of the connection you chose has spaces in the name,
-you'll need to write "" around the name in the command above. Otherwise surrounding quotes aren't strictly necessary.
-:::
+!!! note
+    If the name of the connection you chose has spaces in the name,
+    you'll need to write "" around the name in the command above. Otherwise surrounding quotes aren't strictly necessary.
 
 You may additionally want to run the following command, especially if you experience that the computer doesn't connect
 to the Wi-Fi after a restart:
@@ -133,10 +130,9 @@ Now you should have wireless internet access through an AP with a hidden SSID!
 
 ### Switching to the HWE kernel (Hardware Enablement Kernel)
 
-:::{note}
-The pre-downloaded HWE kernel is not available in our Kiosk images for RPi, as the hardware RPis contain is known
-and supported by the default kernel in the image.
-:::
+!!! note
+    The pre-downloaded HWE kernel is not available in our Kiosk images for RPi, as the hardware RPis contain is known
+    and supported by the default kernel in the image.
 
 In some rare cases, the computer might not be able to connect to the internet via ethernet
 or see any existing wireless networks because the standard kernel does not have the correct
@@ -167,16 +163,14 @@ on it from the admin system, you can run the script called
 be able to SSH to the machine and to see its display by connecting with
 a VNC client.
 
-:::{danger}
-You *must* change the standard `superuser` password before or *immediately*
-after running this script.
-:::
+!!! danger
+    You *must* change the standard `superuser` password before or *immediately*
+    after running this script.
 
-:::{note}
-You use `superuser`'s standard UNIX password to SSH. In order to
-connect with VNC, you need to supply a specific VNC password as a
-parameter for this script.
-:::
+!!! note
+    You use `superuser`'s standard UNIX password to SSH. In order to
+    connect with VNC, you need to supply a specific VNC password as a
+    parameter for this script.
 
 ## Footnotes
 

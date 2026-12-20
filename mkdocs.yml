@@ -1,0 +1,18 @@
+# Relevant docs: https://www.mkdocs.org/user-guide/configuration/
+site_name: OS2borgerPC Docs
+site_url: !ENV READTHEDOCS_CANONICAL_URL
+copyright: Magenta Aps
+site_author: Carsten Agger, Alexander Faithful, Andreas Poulsen, Marc Cromme
+theme:
+  # Relevant docs: https://www.mkdocs.org/user-guide/choosing-your-theme/#readthedocs
+  name: readthedocs
+  navigation_depth: 1
+markdown_extensions:
+  # For footnotes
+  extra: {}
+  # These next three are to support admonitions
+  admonition: {}
+  pymdownx.details: {}
+  pymdownx.superfences: {}
+  # Make bare links clickable (so <link> or []() syntax isn't outright required)
+  pymdownx.magiclink: {}

@@ -1,11 +1,10 @@
 # Installing OS2borgerPC Kiosk RPi (ARM)
 
-:::{Note}
-- This image and guide has only been tested on Raspberry Pi 5.
-- We do **not** recommend using the Raspberry Pi 5 edition that has less than 4 GiB of RAM. Additionally, we recommend using an edition with 8 GiB of RAM if the device is meant to display slideshows with videos.
-- For better performance, particularly when it comes to video, we recommend using a Raspberry Pi 5 with an NVMe, and installing OS2borgerPC Kiosk RPi to the NVMe.
-- The on/off schedules do not currently work on Raspberry Pi 5 due to hardware limitations. We are investigating possible solutions, but the on/off schedules will likely still work less well on Raspberry Pi due to the aforementioned hardware limitations.
-:::
+!!! note
+    - This image and guide has only been tested on Raspberry Pi 5.
+    - We do **not** recommend using the Raspberry Pi 5 edition that has less than 4 GiB of RAM. Additionally, we recommend using an edition with 8 GiB of RAM if the device is meant to display slideshows with videos.
+    - For better performance, particularly when it comes to video, we recommend using a Raspberry Pi 5 with an NVMe, and installing OS2borgerPC Kiosk RPi to the NVMe.
+    - The on/off schedules do not currently work on Raspberry Pi 5 due to hardware limitations. We are investigating possible solutions, but the on/off schedules will likely still work less well on Raspberry Pi due to the aforementioned hardware limitations.
 
 ## Prerequisites
 
@@ -17,9 +16,8 @@ We have separate guides for installation with and without NVMe below.
 
 ## Installation to an NVMe (assuming your RPi has one installed)
 
-:::{note}
-We write "SD card" below, but if your NVMe does not come with Raspberry Pi OS preinstalled, it can also be a USB stick.[^1]
-:::
+!!! note
+    We write "SD card" below, but if your NVMe does not come with Raspberry Pi OS preinstalled, it can also be a USB stick.[^1]
 
 ### Overview
 
@@ -38,17 +36,15 @@ Then you need `rpi-imager` to write the image to the SD card.
 You can install `rpi-imager` on your own computer. This is what we'd suggest.
 Alternatively, if your Raspberry Pi comes with Raspberry Pi OS preinstalled, you can also create the SD Card from the Raspberry Pi itself.
 
-:::{note}
-If you don't have an internet connection on the device that you're launching `rpi-imager` from, you'll see a lot fewer options, but the ones that you need will always be present.
-:::
+!!! note
+    If you don't have an internet connection on the device that you're launching `rpi-imager` from, you'll see a lot fewer options, but the ones that you need will always be present.
 
 Launch `rpi-imager`.
 
 ![](rpi-images/rpi-1.png)
 
-:::{danger}
-Under "CHOOSE STORAGE" in the following steps, you can select **any disks**, including internal harddrives of your computer, so carefully select the correct option!
-:::
+!!! danger
+    Under "CHOOSE STORAGE" in the following steps, you can select **any disks**, including internal harddrives of your computer, so carefully select the correct option!
 
 1. "Raspberry Pi Device" / "CHOOSE DEVICE" can be skipped. Just leave it like it is.
 2. Click "CHOOSE OS" and select "Use custom". Locate the image you downloaded from us previously.
@@ -79,10 +75,9 @@ You can now close `rpi-imager`.
 Next, you also need to copy (not write) the same image to a separate USB. This image is what will be written to the NVMe.
 Insert a USB stick in your computer and copy over our image to the root of the USB's file system, i.e. not inside a directory!
 
-:::{warning}
-If you don't put the image into the root of the USB's file system, or it doesn't have the default name, installing via dd will fail.
-You can, however, still install via RPi-imager so long as the image is present on the USB.
-:::
+!!! warning
+    If you don't put the image into the root of the USB's file system, or it doesn't have the default name, installing via dd will fail.
+    You can, however, still install via RPi-imager so long as the image is present on the USB.
 
 ### Installation using dd
 
@@ -90,9 +85,8 @@ You can, however, still install via RPi-imager so long as the image is present o
 2. Boot the Raspberry Pi.
 3. When presented with a list of three options, write "1" (without quotes) and press "Enter".
 
-:::{note}
-The screen may contain output related to the upstart process, but this can be ignored. (See screenshot in the "Footnotes and appendix" section below.)
-:::
+!!! note
+    The screen may contain output related to the upstart process, but this can be ignored. (See screenshot in the "Footnotes and appendix" section below.)
 
 4. Follow the guide to start writing the image from the USB to the NVMe via dd. The write process may take some time.
 5. Once dd finishes, you will be prompted to press "Enter" to power off the Raspberry Pi. Press "Enter".
@@ -107,26 +101,23 @@ Go to the section "OS2borgerPC Kiosk RPi setup" below.
 2. Boot the Raspberry Pi.
 3. When presented with a list of three options, write "2" (without quotes) and press "Enter".
 
-:::{note}
-The screen may contain output related to the upstart process, but this can be ignored. (See screenshot in the "Footnotes and appendix" section below.)
-:::
+!!! note
+    The screen may contain output related to the upstart process, but this can be ignored. (See screenshot in the "Footnotes and appendix" section below.)
 
 4. Use RPi-imager to write the image from the USB to the NVMe, similarly to how RPi-imager was used to write our image to the SD card.
 5. Power off the Raspberry Pi. This must be done via the power switch (see note below).
 6. Once the Raspberry Pi has been powered off, remove the SD card and USB, then boot the Raspberry Pi again.
 7. The Raspberry Pi should now boot from the NVMe rather than the SD card.
 
-:::{Note}
-RPi-imager is launched in full screen, and it has no way to close it, so when you need to exit it, you have to power off the RPi using its power switch.
-:::
+!! note
+    RPi-imager is launched in full screen, and it has no way to close it, so when you need to exit it, you have to power off the RPi using its power switch.
 
 Go to the section "OS2borgerPC Kiosk RPi setup" below.
 
 ## Installation to SD Card or USB (If your RPi has no NVMe)
 
-:::{Note}
-Refer to the earlier section "Preparing the SD card and the USB" for a more detailed description of the first three steps.
-:::
+!!! note
+    Refer to the earlier section "Preparing the SD card and the USB" for a more detailed description of the first three steps.
 
 1. Download our OS2borgerPC Kiosk RPi image.
 2. Install rpi-imager on your computer.
@@ -142,9 +133,8 @@ At this point, you should have booted the Raspberry Pi off of the disk that it's
 
 Once the system has booted, you should see a text menu listing three options.
 
-:::{note}
-The screen may contain output related to the upstart process, but this can be ignored. (See screenshot in the "Footnotes and appendix" section below.)
-:::
+!!! note
+    The screen may contain output related to the upstart process, but this can be ignored. (See screenshot in the "Footnotes and appendix" section below.)
 
 Write "3" (without quotes) and press "Enter".
 
